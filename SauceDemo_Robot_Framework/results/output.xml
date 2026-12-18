@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.14.5 on win32)" generated="2026-12-18T17:13:47.393778" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\HP\PycharmProjects\SauceDemo_Robot_Framework\tests">
+<suite id="s1-s1" name="Saucedemo Tests" source="C:\Users\HP\PycharmProjects\SauceDemo_Robot_Framework\tests\saucedemo_tests.robot">
+<test id="s1-s1-t1" name="TC01 Valid User Can Login And See Products" line="12">
+<kw name="Open SauceDemo" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:47.842058" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-18T17:13:47.841747" elapsed="3.687977"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.530209" elapsed="0.036436"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>10 seconds</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.566911" elapsed="0.001613"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.568942" elapsed="0.027283"/>
+</kw>
+<doc>Open SauceDemo and wait until login form is ready.</doc>
+<status status="PASS" start="2026-12-18T17:13:47.840609" elapsed="3.755784"/>
+</kw>
+<kw name="Login With Credentials" owner="login">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.597408" elapsed="0.029980"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:51.628218" level="INFO">Typing text 'standard_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.627723" elapsed="0.113728"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:51.742406" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2026-12-18T17:13:51.771429" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.741821" elapsed="0.079415"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:51.821919" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.821522" elapsed="0.073257"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Enter supplied credentials and submit login form.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.596878" elapsed="0.298096"/>
+</kw>
+<kw name="Products Page Should Be Displayed" owner="login">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:51.943601" level="INFO">Current location contains 'inventory.html'.</msg>
+<arg>inventory.html</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.896838" elapsed="0.047006"/>
+</kw>
+<arg>10s</arg>
+<arg>500ms</arg>
+<arg>Location Should Contain</arg>
+<arg>inventory.html</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.896011" elapsed="0.048099"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.inventory_list</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.944524" elapsed="0.018263"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:51.963482" level="INFO">Verifying element 'css=.title' contains exact text 'Products'.</msg>
+<arg>css=.title</arg>
+<arg>Products</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.963079" elapsed="0.019109"/>
+</kw>
+<doc>Confirm inventory route and the Products heading.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.895530" elapsed="0.086857"/>
+</kw>
+<kw name="Close SauceDemo" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.983954" elapsed="2.379460"/>
+</kw>
+<doc>Always close the browser even if an assertion failed.</doc>
+<status status="PASS" start="2026-12-18T17:13:51.983229" elapsed="2.380379"/>
+</kw>
+<doc>Valid credentials must lead to the Products page.</doc>
+<tag>login</tag>
+<tag>positive</tag>
+<tag>tc01</tag>
+<status status="PASS" start="2026-12-18T17:13:47.839476" elapsed="6.524475"/>
+</test>
+<test id="s1-s1-t2" name="TC02 Invalid User Receives Error Message" line="18">
+<kw name="Open SauceDemo" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:54.367059" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-18T17:13:54.366719" elapsed="3.668545"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.035584" elapsed="0.028470"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>10 seconds</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.064293" elapsed="0.001206"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.065729" elapsed="0.024784"/>
+</kw>
+<doc>Open SauceDemo and wait until login form is ready.</doc>
+<status status="PASS" start="2026-12-18T17:13:54.365989" elapsed="3.724705"/>
+</kw>
+<kw name="Login With Credentials" owner="login">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.092080" elapsed="0.029829"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:58.122786" level="INFO">Typing text 'invalid_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.122266" elapsed="0.116107"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:58.239262" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2026-12-18T17:13:58.270195" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.238733" elapsed="0.081034"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:58.320479" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.320062" elapsed="0.075589"/>
+</kw>
+<arg>${INVALID_USERNAME}</arg>
+<arg>${INVALID_PASSWORD}</arg>
+<doc>Enter supplied credentials and submit login form.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.091244" elapsed="0.304604"/>
+</kw>
+<kw name="Invalid Login Error Should Be Displayed" owner="login">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=[data-test="error"]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.396637" elapsed="0.015703"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:58.431828" level="INFO">Element 'css=[data-test="error"]' contains text 'Username and password do not match any user in this service'.</msg>
+<arg>css=[data-test="error"]</arg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.412596" elapsed="0.019386"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:13:58.446434" level="INFO">Element 'id=login-button' is displayed.</msg>
+<arg>id=login-button</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.432269" elapsed="0.014308"/>
+</kw>
+<doc>Ensure a visible login error describes invalid credentials.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.396266" elapsed="0.050459"/>
+</kw>
+<kw name="Close SauceDemo" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.447725" elapsed="2.397158"/>
+</kw>
+<doc>Always close the browser even if an assertion failed.</doc>
+<status status="PASS" start="2026-12-18T17:13:58.447299" elapsed="2.398028"/>
+</kw>
+<doc>Invalid credentials must show a suitable error.</doc>
+<tag>login</tag>
+<tag>negative</tag>
+<tag>tc02</tag>
+<status status="PASS" start="2026-12-18T17:13:54.365015" elapsed="6.481072"/>
+</test>
+<test id="s1-s1-t3" name="TC03 Logged In User Can Add One Product To Cart" line="24">
+<kw name="Open SauceDemo" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:00.854788" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-18T17:14:00.853873" elapsed="5.210852"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.064978" elapsed="0.025394"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>10 seconds</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.090620" elapsed="0.001154"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.091984" elapsed="0.023611"/>
+</kw>
+<doc>Open SauceDemo and wait until login form is ready.</doc>
+<status status="PASS" start="2026-12-18T17:14:00.851038" elapsed="5.264711"/>
+</kw>
+<kw name="Login With Credentials" owner="login">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.116781" elapsed="0.025495"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.143081" level="INFO">Typing text 'standard_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.142626" elapsed="0.119998"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.263423" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2026-12-18T17:14:06.295892" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.262970" elapsed="0.081469"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.345252" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.344822" elapsed="0.074895"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Enter supplied credentials and submit login form.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.116195" elapsed="0.303728"/>
+</kw>
+<kw name="Products Page Should Be Displayed" owner="login">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.465156" level="INFO">Current location contains 'inventory.html'.</msg>
+<arg>inventory.html</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.421536" elapsed="0.043745"/>
+</kw>
+<arg>10s</arg>
+<arg>500ms</arg>
+<arg>Location Should Contain</arg>
+<arg>inventory.html</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.420789" elapsed="0.044606"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.inventory_list</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.465592" elapsed="0.015785"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.482082" level="INFO">Verifying element 'css=.title' contains exact text 'Products'.</msg>
+<arg>css=.title</arg>
+<arg>Products</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.481675" elapsed="0.022740"/>
+</kw>
+<doc>Confirm inventory route and the Products heading.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.420376" elapsed="0.084235"/>
+</kw>
+<kw name="Add Product To Cart" owner="inventory">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-18T17:14:06.506776" level="INFO">${locator} = css=[data-test="add-to-cart-sauce-labs-backpack"]</msg>
+<var>${locator}</var>
+<arg>css=[data-test="add-to-cart-${product_id}"]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.505941" elapsed="0.000910"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.507116" elapsed="0.019143"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.527056" level="INFO">Clicking button 'css=[data-test="add-to-cart-sauce-labs-backpack"]'.</msg>
+<arg>${locator}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.526540" elapsed="0.073024"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=[data-test="remove-${product_id}"]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.599809" elapsed="0.019236"/>
+</kw>
+<arg>${PRODUCT_1_ID}</arg>
+<doc>Select product using stable SauceDemo data-test ID.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.505213" elapsed="0.114013"/>
+</kw>
+<kw name="Cart Badge Should Show" owner="inventory">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.shopping_cart_badge</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.620234" elapsed="0.015019"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.635887" level="INFO">Verifying element 'css=.shopping_cart_badge' contains exact text '1'.</msg>
+<arg>css=.shopping_cart_badge</arg>
+<arg>${expected_count}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.635518" elapsed="0.013886"/>
+</kw>
+<arg>1</arg>
+<doc>Check number of units shown in cart badge.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.619708" elapsed="0.029862"/>
+</kw>
+<kw name="Open Shopping Cart" owner="inventory">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.650990" level="INFO">Clicking element 'css=.shopping_cart_link'.</msg>
+<arg>css=.shopping_cart_link</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.650617" elapsed="0.060549"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.721967" level="INFO">Current location contains 'cart.html'.</msg>
+<arg>cart.html</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.712278" elapsed="0.009817"/>
+</kw>
+<arg>10s</arg>
+<arg>500ms</arg>
+<arg>Location Should Contain</arg>
+<arg>cart.html</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.711481" elapsed="0.010727"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.722738" level="INFO">Verifying element 'css=.title' contains exact text 'Your Cart'.</msg>
+<arg>css=.title</arg>
+<arg>Your Cart</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.722415" elapsed="0.015332"/>
+</kw>
+<doc>Navigate to cart and verify its heading.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.650072" elapsed="0.087829"/>
+</kw>
+<kw name="Cart Product Count Should Be" owner="cart">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.748044" level="INFO">${items} = 1</msg>
+<var>${items}</var>
+<arg>css=.cart_item</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.738762" elapsed="0.009416"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-18T17:14:06.749485" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${items}</arg>
+<arg>${expected_count}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.748624" elapsed="0.001023"/>
+</kw>
+<arg>1</arg>
+<doc>Confirm total distinct product rows in cart.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.738326" elapsed="0.011500"/>
+</kw>
+<kw name="Cart Should Contain Product With Quantity" owner="cart">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-18T17:14:06.751921" level="INFO">${row} = xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs B...</msg>
+<var>${row}</var>
+<arg>xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='${product_name}']]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.751199" elapsed="0.000797"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.752279" elapsed="0.017926"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:06.770853" level="INFO">Verifying element 'xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs Backpack']]//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]' contains exact text '1'.</msg>
+<arg>${row}//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]</arg>
+<arg>${expected_quantity}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.770457" elapsed="0.014692"/>
+</kw>
+<arg>${PRODUCT_1}</arg>
+<arg>1</arg>
+<doc>Check exact item name and quantity within the same cart row.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.750463" elapsed="0.034838"/>
+</kw>
+<kw name="Close SauceDemo" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.786182" elapsed="2.400014"/>
+</kw>
+<doc>Always close the browser even if an assertion failed.</doc>
+<status status="PASS" start="2026-12-18T17:14:06.785797" elapsed="2.400849"/>
+</kw>
+<doc>Add a single product and verify name and quantity in cart.</doc>
+<tag>cart</tag>
+<tag>positive</tag>
+<tag>tc03</tag>
+<status status="PASS" start="2026-12-18T17:14:00.848502" elapsed="8.339415"/>
+</test>
+<test id="s1-s1-t4" name="TC04 Two Cart Products Appear With Correct Checkout Quantities" line="35">
+<kw name="Open SauceDemo" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:09.195242" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-18T17:14:09.194428" elapsed="3.495406"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-18T17:14:12.690118" elapsed="0.028885"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>10 seconds</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-18T17:14:12.719266" elapsed="0.001312"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:12.720765" elapsed="0.020181"/>
+</kw>
+<doc>Open SauceDemo and wait until login form is ready.</doc>
+<status status="PASS" start="2026-12-18T17:14:09.192615" elapsed="3.548473"/>
+</kw>
+<kw name="Login With Credentials" owner="login">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:12.741907" elapsed="0.014773"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:12.757691" level="INFO">Typing text 'standard_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:12.757058" elapsed="0.111186"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:12.869113" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2026-12-18T17:14:12.903071" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:12.868643" elapsed="0.093837"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:12.963083" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:12.962760" elapsed="0.079914"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Enter supplied credentials and submit login form.</doc>
+<status status="PASS" start="2026-12-18T17:14:12.741491" elapsed="0.301367"/>
+</kw>
+<kw name="Products Page Should Be Displayed" owner="login">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:13.094272" level="INFO">Current location contains 'inventory.html'.</msg>
+<arg>inventory.html</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.045303" elapsed="0.049095"/>
+</kw>
+<arg>10s</arg>
+<arg>500ms</arg>
+<arg>Location Should Contain</arg>
+<arg>inventory.html</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.044270" elapsed="0.050243"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.inventory_list</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.094720" elapsed="0.018399"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:13.113729" level="INFO">Verifying element 'css=.title' contains exact text 'Products'.</msg>
+<arg>css=.title</arg>
+<arg>Products</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.113390" elapsed="0.026151"/>
+</kw>
+<doc>Confirm inventory route and the Products heading.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.043478" elapsed="0.096244"/>
+</kw>
+<kw name="Add Product To Cart" owner="inventory">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-18T17:14:13.141525" level="INFO">${locator} = css=[data-test="add-to-cart-sauce-labs-backpack"]</msg>
+<var>${locator}</var>
+<arg>css=[data-test="add-to-cart-${product_id}"]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.140832" elapsed="0.000786"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.142012" elapsed="0.016210"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:13.159358" level="INFO">Clicking button 'css=[data-test="add-to-cart-sauce-labs-backpack"]'.</msg>
+<arg>${locator}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.158732" elapsed="0.068410"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=[data-test="remove-${product_id}"]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.227381" elapsed="0.017057"/>
+</kw>
+<arg>${PRODUCT_1_ID}</arg>
+<doc>Select product using stable SauceDemo data-test ID.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.140240" elapsed="0.104338"/>
+</kw>
+<kw name="Add Product To Cart" owner="inventory">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-18T17:14:13.245929" level="INFO">${locator} = css=[data-test="add-to-cart-sauce-labs-bike-light"]</msg>
+<var>${locator}</var>
+<arg>css=[data-test="add-to-cart-${product_id}"]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.245405" elapsed="0.000598"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.246306" elapsed="0.015626"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:13.262473" level="INFO">Clicking button 'css=[data-test="add-to-cart-sauce-labs-bike-light"]'.</msg>
+<arg>${locator}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.262165" elapsed="0.066346"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=[data-test="remove-${product_id}"]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.328790" elapsed="0.014238"/>
+</kw>
+<arg>${PRODUCT_2_ID}</arg>
+<doc>Select product using stable SauceDemo data-test ID.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.244987" elapsed="0.098179"/>
+</kw>
+<kw name="Cart Badge Should Show" owner="inventory">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.shopping_cart_badge</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.343937" elapsed="8.200833"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.546121" level="INFO">Verifying element 'css=.shopping_cart_badge' contains exact text '2'.</msg>
+<arg>css=.shopping_cart_badge</arg>
+<arg>${expected_count}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.545312" elapsed="0.021204"/>
+</kw>
+<arg>2</arg>
+<doc>Check number of units shown in cart badge.</doc>
+<status status="PASS" start="2026-12-18T17:14:13.343555" elapsed="8.223148"/>
+</kw>
+<kw name="Open Shopping Cart" owner="inventory">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.568126" level="INFO">Clicking element 'css=.shopping_cart_link'.</msg>
+<arg>css=.shopping_cart_link</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.567747" elapsed="0.072457"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.648493" level="INFO">Current location contains 'cart.html'.</msg>
+<arg>cart.html</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.641992" elapsed="0.006621"/>
+</kw>
+<arg>10s</arg>
+<arg>500ms</arg>
+<arg>Location Should Contain</arg>
+<arg>cart.html</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.640858" elapsed="0.007858"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.649419" level="INFO">Verifying element 'css=.title' contains exact text 'Your Cart'.</msg>
+<arg>css=.title</arg>
+<arg>Your Cart</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.648931" elapsed="0.014804"/>
+</kw>
+<doc>Navigate to cart and verify its heading.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.567219" elapsed="0.096668"/>
+</kw>
+<kw name="Cart Product Count Should Be" owner="cart">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.675125" level="INFO">${items} = 2</msg>
+<var>${items}</var>
+<arg>css=.cart_item</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.664791" elapsed="0.010412"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-18T17:14:21.676089" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${items}</arg>
+<arg>${expected_count}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.675597" elapsed="0.000601"/>
+</kw>
+<arg>2</arg>
+<doc>Confirm total distinct product rows in cart.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.664316" elapsed="0.012040"/>
+</kw>
+<kw name="Cart Should Contain Product With Quantity" owner="cart">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-18T17:14:21.677824" level="INFO">${row} = xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs B...</msg>
+<var>${row}</var>
+<arg>xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='${product_name}']]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.677364" elapsed="0.000511"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.678067" elapsed="0.017779"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.696717" level="INFO">Verifying element 'xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs Backpack']]//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]' contains exact text '1'.</msg>
+<arg>${row}//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]</arg>
+<arg>${expected_quantity}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.696231" elapsed="0.015222"/>
+</kw>
+<arg>${PRODUCT_1}</arg>
+<arg>1</arg>
+<doc>Check exact item name and quantity within the same cart row.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.676765" elapsed="0.034858"/>
+</kw>
+<kw name="Cart Should Contain Product With Quantity" owner="cart">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-18T17:14:21.713296" level="INFO">${row} = xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs B...</msg>
+<var>${row}</var>
+<arg>xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='${product_name}']]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.712762" elapsed="0.000577"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.713486" elapsed="0.015505"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.729670" level="INFO">Verifying element 'xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs Bike Light']]//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]' contains exact text '1'.</msg>
+<arg>${row}//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]</arg>
+<arg>${expected_quantity}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.729269" elapsed="0.016260"/>
+</kw>
+<arg>${PRODUCT_2}</arg>
+<arg>1</arg>
+<doc>Check exact item name and quantity within the same cart row.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.712251" elapsed="0.033415"/>
+</kw>
+<kw name="Proceed To Checkout" owner="cart">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.746660" level="INFO">Clicking button 'id=checkout'.</msg>
+<arg>id=checkout</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.746397" elapsed="0.074501"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.827079" level="INFO">Current location contains 'checkout-step-one.html'.</msg>
+<arg>checkout-step-one.html</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.822010" elapsed="0.005180"/>
+</kw>
+<arg>10s</arg>
+<arg>500ms</arg>
+<arg>Location Should Contain</arg>
+<arg>checkout-step-one.html</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.821265" elapsed="0.006023"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.827765" level="INFO">Verifying element 'css=.title' contains exact text 'Checkout: Your Information'.</msg>
+<arg>css=.title</arg>
+<arg>Checkout: Your Information</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.827473" elapsed="0.015207"/>
+</kw>
+<doc>Open the customer-details step of checkout.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.746066" elapsed="0.096814"/>
+</kw>
+<kw name="Enter Checkout Information" owner="checkout">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=first-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.843908" elapsed="0.015969"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.860571" level="INFO">Typing text 'Test' into text field 'id=first-name'.</msg>
+<arg>id=first-name</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.860172" elapsed="0.072172"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:21.933034" level="INFO">Typing text 'User' into text field 'id=last-name'.</msg>
+<arg>id=last-name</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.932637" elapsed="0.073096"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:22.006390" level="INFO">Typing text '641001' into text field 'id=postal-code'.</msg>
+<arg>id=postal-code</arg>
+<arg>${postal_code}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.006026" elapsed="0.065751"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:22.072330" level="INFO">Clicking button 'id=continue'.</msg>
+<arg>id=continue</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.072006" elapsed="0.067503"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:22.145750" level="INFO">Current location contains 'checkout-step-two.html'.</msg>
+<arg>checkout-step-two.html</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.140520" elapsed="0.005367"/>
+</kw>
+<arg>10s</arg>
+<arg>500ms</arg>
+<arg>Location Should Contain</arg>
+<arg>checkout-step-two.html</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.139820" elapsed="0.006189"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:22.146621" level="INFO">Verifying element 'css=.title' contains exact text 'Checkout: Overview'.</msg>
+<arg>css=.title</arg>
+<arg>Checkout: Overview</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.146274" elapsed="0.013478"/>
+</kw>
+<arg>${FIRST_NAME}</arg>
+<arg>${LAST_NAME}</arg>
+<arg>${POSTAL_CODE}</arg>
+<doc>Complete customer information and advance to order overview.</doc>
+<status status="PASS" start="2026-12-18T17:14:21.843373" elapsed="0.316545"/>
+</kw>
+<kw name="Checkout Overview Product Count Should Be" owner="checkout">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:22.167701" level="INFO">${count} = 2</msg>
+<var>${count}</var>
+<arg>css=.cart_item</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.160905" elapsed="0.006868"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-18T17:14:22.168497" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${count}</arg>
+<arg>${expected_count}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.168020" elapsed="0.000572"/>
+</kw>
+<arg>2</arg>
+<doc>Confirm no unexpected summary items were included.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.160421" elapsed="0.008282"/>
+</kw>
+<kw name="Checkout Overview Should Contain Product With Quantity" owner="checkout">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-18T17:14:22.169918" level="INFO">${row} = xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs B...</msg>
+<var>${row}</var>
+<arg>xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='${product_name}']]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.169510" elapsed="0.000451"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.170119" elapsed="0.013787"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:22.184606" level="INFO">Verifying element 'xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs Backpack']]//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]' contains exact text '1'.</msg>
+<arg>${row}//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]</arg>
+<arg>${expected_quantity}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.184183" elapsed="0.013206"/>
+</kw>
+<arg>${PRODUCT_1}</arg>
+<arg>1</arg>
+<doc>Check exact product and quantity in the checkout summary.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.169106" elapsed="0.028428"/>
+</kw>
+<kw name="Checkout Overview Should Contain Product With Quantity" owner="checkout">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-18T17:14:22.198836" level="INFO">${row} = xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs B...</msg>
+<var>${row}</var>
+<arg>xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='${product_name}']]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.198360" elapsed="0.000523"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.199093" elapsed="0.013650"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-18T17:14:22.213394" level="INFO">Verifying element 'xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_item ')][.//div[contains(concat(' ', normalize-space(@class), ' '), ' inventory_item_name ') and normalize-space(.)='Sauce Labs Bike Light']]//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]' contains exact text '1'.</msg>
+<arg>${row}//div[contains(concat(' ', normalize-space(@class), ' '), ' cart_quantity ')]</arg>
+<arg>${expected_quantity}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.213001" elapsed="0.014061"/>
+</kw>
+<arg>${PRODUCT_2}</arg>
+<arg>1</arg>
+<doc>Check exact product and quantity in the checkout summary.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.197902" elapsed="0.029332"/>
+</kw>
+<kw name="Close SauceDemo" owner="common" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.228514" elapsed="2.484222"/>
+</kw>
+<doc>Always close the browser even if an assertion failed.</doc>
+<status status="PASS" start="2026-12-18T17:14:22.227945" elapsed="2.485237"/>
+</kw>
+<doc>Add two different items; verify both in checkout overview.</doc>
+<tag>checkout</tag>
+<tag>positive</tag>
+<tag>tc04</tag>
+<status status="PASS" start="2026-12-18T17:14:09.190133" elapsed="15.523757"/>
+</test>
+<doc>Task 20: keyword-driven SauceDemo acceptance checks.</doc>
+<status status="PASS" start="2026-12-18T17:13:47.452704" elapsed="37.264257"/>
+</suite>
+<status status="PASS" start="2026-12-18T17:13:47.397898" elapsed="37.322669"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">cart</stat>
+<stat pass="1" fail="0" skip="0">checkout</stat>
+<stat pass="2" fail="0" skip="0">login</stat>
+<stat pass="1" fail="0" skip="0">negative</stat>
+<stat pass="3" fail="0" skip="0">positive</stat>
+<stat pass="1" fail="0" skip="0">tc01</stat>
+<stat pass="1" fail="0" skip="0">tc02</stat>
+<stat pass="1" fail="0" skip="0">tc03</stat>
+<stat pass="1" fail="0" skip="0">tc04</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="4" fail="0" skip="0">Tests</stat>
+<stat name="Saucedemo Tests" id="s1-s1" pass="4" fail="0" skip="0">Tests.Saucedemo Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
